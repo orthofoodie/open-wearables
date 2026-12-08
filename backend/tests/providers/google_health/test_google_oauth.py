@@ -60,16 +60,17 @@ class TestGoogleScopesMatchWhatIsRead:
 
     No nutrition scope: nothing downstream has a nutrition or hydration series,
     and hydration-log / nutrition-log both need it. No email: nothing reads the
-    address, and openid already gives the stable subject.
+    address, and openid already gives the stable subject. No settings: nothing
+    reads Google Health settings, and `users/me/identity` accepts the other
+    read-only scopes (Security, orthofoodie server#982 7510737533).
     """
 
-    def test_scope_is_openid_and_the_four_read_families(self, db: Session) -> None:
+    def test_scope_is_openid_and_the_three_read_families(self, db: Session) -> None:
         assert set(settings.google_default_scope.split()) == {
             "openid",
             f"{GOOGLEHEALTH}.activity_and_fitness.readonly",
             f"{GOOGLEHEALTH}.health_metrics_and_measurements.readonly",
             f"{GOOGLEHEALTH}.sleep.readonly",
-            f"{GOOGLEHEALTH}.settings.readonly",
         }
 
     def test_nothing_fetches_or_subscribes_to_nutrition_data(self, db: Session) -> None:
